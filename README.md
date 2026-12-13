@@ -1,6 +1,6 @@
 # MBFloodMapping — Manitoba Flood-Screening Tool
 
-Status: Dormant | Next: tbd | Blocked: none | Updated: 2026-11-27
+Status: Dormant | Next: none (site address is now https://flood.jksmaps.com; the vercel.app address still works, 2026-12-12) | Blocked: none | Updated: 2026-12-12
 
 Reusable appraisal tool that screens a subject property against published Manitoba flood, regulatory, and waterway-corridor layers and produces (a) a copy-ready written paragraph for the appraisal narrative, (b) a screening table, and (c) an interactive Leaflet map.
 
@@ -25,15 +25,15 @@ Precedence: `lat`+`lon` > `address` > `q`. With no params, the app falls back to
 **Example URLs:**
 
 ```
-https://mb-flood-mapping.vercel.app/?lat=49.5602&lon=-97.1780&label=123%20Main%20St
-https://mb-flood-mapping.vercel.app/?address=200%20Main%20St,%20Winnipeg,%20MB
+https://flood.jksmaps.com/?lat=49.5602&lon=-97.1780&label=123%20Main%20St
+https://flood.jksmaps.com/?address=200%20Main%20St,%20Winnipeg,%20MB
 ```
 
 **Snippet to drop into parcelsearch** (or any caller):
 
 ```js
 // On parcel click — open flood screening in a new tab
-const url = new URL("https://mb-flood-mapping.vercel.app/");
+const url = new URL("https://flood.jksmaps.com/");
 url.searchParams.set("lat", parcel.lat);
 url.searchParams.set("lon", parcel.lon);
 url.searchParams.set("label", parcel.address); // optional
